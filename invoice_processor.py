@@ -1,0 +1,91 @@
+
+import logging
+
+from pathlib import Path
+
+from pdf_extractor import extract_pdf_text
+from invoice_parser import parse_invoice_text
+from invoice_transformer import transform_invoice
+from invoice_calculator import calculate_invoice
+from database import init_database, save_invoice
+
+
+logger = logging.getLogger(__name__)
+
+
+class InvoiceProcessingError(Exception):
+    pass
+
+
+def configure_logging(
+    log_file: str | Path = "data/logs/invoice_processing.log"
+) -> None:
+
+    log_path = Path(log_file)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format=(
+            "%(asctime)s | %(levelname)s | "
+            "%(name)s | %(message)s"
+        ),
+        handlers=[
+            logging.FileHandler(
+                log_path,
+                encoding="utf-8"
+            ),
+            logging.StreamHandler()
+        ],
+        force=True
+    )
+
+
+def process_invoice(
+    pdf_path: str | Path
+) -> int:
+
+    try:
+        logger.info("Starting invoice processing: %s", pdf_path)
+
+        # Step 1: Extract PDF text
+        logger.info("Extracting PDF text")
+        text = extract_pdf_text(pdf_path)
+
+        # Step 2: Parse invoice
+        logger.info("Parsing invoice")
+        parsed_invoice = parse_invoice_text(text)
+
+        # Step 3: Transform data
+        logger.info("Transforming invoice data")
+        transformed_invoice = transform_invoice(parsed_invoice)
+
+        # Step 4: Validate and calculate
+        logger.info("Validating and calculating invoice")
+        calculated_invoice = calculate_invoice(transformed_invoice)
+
+        # Step 5: Initialize database
+        logger.info("Initializing database")
+        init_database()
+
+        # Step 6: Save invoice
+        logger.info("Saving invoice to database")
+        invoice_id = save_invoice(calculated_invoice)
+
+        logger.info(
+            "Invoice successfully processed. Database ID: %s",
+            invoice_id
+        )
+
+        return invoice_id
+
+    except Exception as error:
+
+        logger.exception(
+            "Invoice processing failed: %s",
+            pdf_path
+        )
+
+        raise InvoiceProcessingError(
+            f"Failed to process '{pdf_path}': {error}"
+        ) from error

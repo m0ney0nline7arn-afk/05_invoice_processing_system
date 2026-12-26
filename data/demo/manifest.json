@@ -1,0 +1,541 @@
+{
+    "dataset_name": "invoice_processing_demo",
+    "seed": 42,
+    "generator_version": "2.1",
+    "invoice_pdf_count": 13,
+    "special_pdf_count": 3,
+    "total_pdf_count": 16,
+    "scenario_count": 16,
+    "invoices": [
+        {
+            "scenario_id": "valid_01",
+            "category": "valid",
+            "filename": "valid/valid_01.pdf",
+            "expected_status": "PASS",
+            "invoice": {
+                "invoice_number": "TEST-VALID-001",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "4737481ac55fc7e425c3c757a26a3680ad9073cc9bd4f7dcf628e9f84df148e1"
+        },
+        {
+            "scenario_id": "valid_02",
+            "category": "valid",
+            "filename": "valid/valid_02.pdf",
+            "expected_status": "PASS",
+            "invoice": {
+                "invoice_number": "TEST-VALID-002",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-04-22",
+                "currency": "USD",
+                "items": [
+                    {
+                        "description": "Storage Box",
+                        "quantity": "23",
+                        "unit_price": "426.9",
+                        "line_total": "9818.70"
+                    },
+                    {
+                        "description": "USB Cable",
+                        "quantity": "23",
+                        "unit_price": "358.13",
+                        "line_total": "8236.99"
+                    }
+                ],
+                "subtotal": "18055.69",
+                "tax": "2166.68",
+                "total": "20222.37"
+            },
+            "pdf_sha256": "c3766a4c7f095d18f9ff0acd04d598fa4fbde27dc0a325a547eee23a03f4b89c"
+        },
+        {
+            "scenario_id": "valid_03",
+            "category": "valid",
+            "filename": "valid/valid_03.pdf",
+            "expected_status": "PASS",
+            "invoice": {
+                "invoice_number": "TEST-VALID-003",
+                "supplier_name": "Office Solutions",
+                "invoice_date": "2026-08-18",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "Notebook",
+                        "quantity": "23",
+                        "unit_price": "277.96",
+                        "line_total": "6393.08"
+                    },
+                    {
+                        "description": "Packaging Materials",
+                        "quantity": "11",
+                        "unit_price": "183.1",
+                        "line_total": "2014.10"
+                    },
+                    {
+                        "description": "Office Paper",
+                        "quantity": "5",
+                        "unit_price": "142.1",
+                        "line_total": "710.50"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "25",
+                        "unit_price": "221.59",
+                        "line_total": "5539.75"
+                    }
+                ],
+                "subtotal": "14657.43",
+                "tax": "0.00",
+                "total": "14657.43"
+            },
+            "pdf_sha256": "5d42b6a0979aa834d23f347c57417a1f6cb677d9b2210112408ec57ea5237b25"
+        },
+        {
+            "scenario_id": "valid_04",
+            "category": "valid",
+            "filename": "valid/valid_04.pdf",
+            "expected_status": "PASS",
+            "invoice": {
+                "invoice_number": "TEST-VALID-004",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-07-14",
+                "currency": "USD",
+                "items": [
+                    {
+                        "description": "Packaging Materials",
+                        "quantity": "26",
+                        "unit_price": "29.47",
+                        "line_total": "766.22"
+                    },
+                    {
+                        "description": "Keyboard",
+                        "quantity": "24",
+                        "unit_price": "302.08",
+                        "line_total": "7249.92"
+                    },
+                    {
+                        "description": "Network Adapter",
+                        "quantity": "18",
+                        "unit_price": "82.8",
+                        "line_total": "1490.40"
+                    },
+                    {
+                        "description": "Wireless Mouse",
+                        "quantity": "30",
+                        "unit_price": "249.07",
+                        "line_total": "7472.10"
+                    }
+                ],
+                "subtotal": "16978.64",
+                "tax": "0.00",
+                "total": "16978.64"
+            },
+            "pdf_sha256": "cc397847270d2593b0db86cba2fa39070c90bf56fb2e28c547f4f10365abd2d8"
+        },
+        {
+            "scenario_id": "valid_05",
+            "category": "valid",
+            "filename": "valid/valid_05.pdf",
+            "expected_status": "PASS",
+            "invoice": {
+                "invoice_number": "TEST-VALID-005",
+                "supplier_name": "Industrial Parts",
+                "invoice_date": "2026-11-18",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "Network Adapter",
+                        "quantity": "2",
+                        "unit_price": "434.36",
+                        "line_total": "868.72"
+                    },
+                    {
+                        "description": "USB Cable",
+                        "quantity": "8",
+                        "unit_price": "190.65",
+                        "line_total": "1525.20"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "3",
+                        "unit_price": "153.56",
+                        "line_total": "460.68"
+                    },
+                    {
+                        "description": "Printer Ink",
+                        "quantity": "28",
+                        "unit_price": "67.19",
+                        "line_total": "1881.32"
+                    }
+                ],
+                "subtotal": "4735.92",
+                "tax": "568.31",
+                "total": "5304.23"
+            },
+            "pdf_sha256": "0b8fbec0b54b96951828015fe6ce680eda69195f5a19fc9b896e585e41bc1f4c"
+        },
+        {
+            "scenario_id": "missing_number",
+            "category": "invalid",
+            "filename": "invalid/missing_number.pdf",
+            "expected_status": "VALIDATION_ERROR",
+            "invoice": {
+                "invoice_number": "",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "700b4ab38b005c2b704110391daf8cfe8216beb234f7ae3ac7337584007b66f7"
+        },
+        {
+            "scenario_id": "missing_supplier",
+            "category": "invalid",
+            "filename": "invalid/missing_supplier.pdf",
+            "expected_status": "VALIDATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-MISSING-SUPPLIER",
+                "supplier_name": "",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "a11ac50926dfc331432cf772ff030236dac0d7572cfdbc7db2664fc8fec4bc8c"
+        },
+        {
+            "scenario_id": "invalid_date",
+            "category": "invalid",
+            "filename": "invalid/invalid_date.pdf",
+            "expected_status": "VALIDATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-INVALID-DATE",
+                "supplier_name": "Global Trading",
+                "invoice_date": "INVALID-DATE",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "30df41dac94bd7463a6e8e54e0a49e41b26d9485574cabb5a023f264cd0d099a"
+        },
+        {
+            "scenario_id": "wrong_total",
+            "category": "invalid",
+            "filename": "invalid/wrong_total.pdf",
+            "expected_status": "CALCULATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-WRONG-TOTAL",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11859.18"
+            },
+            "pdf_sha256": "2fccee555265b25f34f079340d82aada72ae6598516aa3db2e5476c0dde7eb49"
+        },
+        {
+            "scenario_id": "wrong_line_total",
+            "category": "invalid",
+            "filename": "invalid/wrong_line_total.pdf",
+            "expected_status": "CALCULATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-WRONG-LINE-TOTAL",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1787.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "0ba563cd0756c9ff66a19d8d21ba5fcbf09175d777e88961a56d0bfee809d457"
+        },
+        {
+            "scenario_id": "duplicate_number",
+            "category": "duplicates",
+            "filename": "duplicates/duplicate_number.pdf",
+            "expected_status": "DUPLICATE",
+            "invoice": {
+                "invoice_number": "TEST-VALID-001",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "444.48",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "a714bf3a3c440bb63e29503507f2409ac170ada7455197641c590432126e4506"
+        },
+        {
+            "scenario_id": "invalid_price",
+            "category": "invalid",
+            "filename": "invalid/invalid_price.pdf",
+            "expected_status": "VALIDATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-NEGATIVE-PRICE",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [
+                    {
+                        "description": "USB Cable",
+                        "quantity": "4",
+                        "unit_price": "-10.00",
+                        "line_total": "1777.92"
+                    },
+                    {
+                        "description": "Power Adapter",
+                        "quantity": "24",
+                        "unit_price": "358.41",
+                        "line_total": "8601.84"
+                    },
+                    {
+                        "description": "Laptop Stand",
+                        "quantity": "3",
+                        "unit_price": "387.98",
+                        "line_total": "1163.94"
+                    },
+                    {
+                        "description": "Office Chair",
+                        "quantity": "14",
+                        "unit_price": "21.82",
+                        "line_total": "305.48"
+                    }
+                ],
+                "subtotal": "11849.18",
+                "tax": "0.00",
+                "total": "11849.18"
+            },
+            "pdf_sha256": "0ce98d5177ec2956b87b10582e975001d2f1f51129b47dcac8da6c87f01c72b4"
+        },
+        {
+            "scenario_id": "no_items",
+            "category": "invalid",
+            "filename": "invalid/no_items.pdf",
+            "expected_status": "VALIDATION_ERROR",
+            "invoice": {
+                "invoice_number": "TEST-NO-ITEMS",
+                "supplier_name": "Global Trading",
+                "invoice_date": "2026-01-13",
+                "currency": "GBP",
+                "items": [],
+                "subtotal": "0.00",
+                "tax": "0.00",
+                "total": "0.00"
+            },
+            "pdf_sha256": "57ffe7226d37e9948e960cea9cade5c7f1de47f7a1e00de3725a640107cff382"
+        },
+        {
+            "scenario_id": "empty",
+            "category": "invalid",
+            "filename": "invalid/empty.pdf",
+            "expected_status": "PDF_ERROR",
+            "pdf_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "scenario_id": "corrupted",
+            "category": "invalid",
+            "filename": "invalid/corrupted.pdf",
+            "expected_status": "PDF_ERROR",
+            "pdf_sha256": "06cbaa5a0c5693ad74833b7ca89ac982e0845f793689b207635c03627a7c1330"
+        },
+        {
+            "scenario_id": "no_text_layer",
+            "category": "invalid",
+            "filename": "invalid/no_text_layer.pdf",
+            "expected_status": "NO_TEXT_LAYER",
+            "pdf_sha256": "2c1f901dbb2af18fd8714ed059c820d04564988e9dae45575c82c576929dacad"
+        }
+    ]
+}

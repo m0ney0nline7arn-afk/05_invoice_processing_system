@@ -1,0 +1,47 @@
+﻿scenario_id,invoice_number,item_index,description,quantity,unit_price,line_total
+valid_01,TEST-VALID-001,1,USB Cable,4,444.48,1777.92
+valid_01,TEST-VALID-001,2,Power Adapter,24,358.41,8601.84
+valid_01,TEST-VALID-001,3,Laptop Stand,3,387.98,1163.94
+valid_01,TEST-VALID-001,4,Office Chair,14,21.82,305.48
+valid_02,TEST-VALID-002,1,Storage Box,23,426.9,9818.70
+valid_02,TEST-VALID-002,2,USB Cable,23,358.13,8236.99
+valid_03,TEST-VALID-003,1,Notebook,23,277.96,6393.08
+valid_03,TEST-VALID-003,2,Packaging Materials,11,183.1,2014.10
+valid_03,TEST-VALID-003,3,Office Paper,5,142.1,710.50
+valid_03,TEST-VALID-003,4,Laptop Stand,25,221.59,5539.75
+valid_04,TEST-VALID-004,1,Packaging Materials,26,29.47,766.22
+valid_04,TEST-VALID-004,2,Keyboard,24,302.08,7249.92
+valid_04,TEST-VALID-004,3,Network Adapter,18,82.8,1490.40
+valid_04,TEST-VALID-004,4,Wireless Mouse,30,249.07,7472.10
+valid_05,TEST-VALID-005,1,Network Adapter,2,434.36,868.72
+valid_05,TEST-VALID-005,2,USB Cable,8,190.65,1525.20
+valid_05,TEST-VALID-005,3,Office Chair,3,153.56,460.68
+valid_05,TEST-VALID-005,4,Printer Ink,28,67.19,1881.32
+missing_number,,1,USB Cable,4,444.48,1777.92
+missing_number,,2,Power Adapter,24,358.41,8601.84
+missing_number,,3,Laptop Stand,3,387.98,1163.94
+missing_number,,4,Office Chair,14,21.82,305.48
+missing_supplier,TEST-MISSING-SUPPLIER,1,USB Cable,4,444.48,1777.92
+missing_supplier,TEST-MISSING-SUPPLIER,2,Power Adapter,24,358.41,8601.84
+missing_supplier,TEST-MISSING-SUPPLIER,3,Laptop Stand,3,387.98,1163.94
+missing_supplier,TEST-MISSING-SUPPLIER,4,Office Chair,14,21.82,305.48
+invalid_date,TEST-INVALID-DATE,1,USB Cable,4,444.48,1777.92
+invalid_date,TEST-INVALID-DATE,2,Power Adapter,24,358.41,8601.84
+invalid_date,TEST-INVALID-DATE,3,Laptop Stand,3,387.98,1163.94
+invalid_date,TEST-INVALID-DATE,4,Office Chair,14,21.82,305.48
+wrong_total,TEST-WRONG-TOTAL,1,USB Cable,4,444.48,1777.92
+wrong_total,TEST-WRONG-TOTAL,2,Power Adapter,24,358.41,8601.84
+wrong_total,TEST-WRONG-TOTAL,3,Laptop Stand,3,387.98,1163.94
+wrong_total,TEST-WRONG-TOTAL,4,Office Chair,14,21.82,305.48
+wrong_line_total,TEST-WRONG-LINE-TOTAL,1,USB Cable,4,444.48,1787.92
+wrong_line_total,TEST-WRONG-LINE-TOTAL,2,Power Adapter,24,358.41,8601.84
+wrong_line_total,TEST-WRONG-LINE-TOTAL,3,Laptop Stand,3,387.98,1163.94
+wrong_line_total,TEST-WRONG-LINE-TOTAL,4,Office Chair,14,21.82,305.48
+duplicate_number,TEST-VALID-001,1,USB Cable,4,444.48,1777.92
+duplicate_number,TEST-VALID-001,2,Power Adapter,24,358.41,8601.84
+duplicate_number,TEST-VALID-001,3,Laptop Stand,3,387.98,1163.94
+duplicate_number,TEST-VALID-001,4,Office Chair,14,21.82,305.48
+invalid_price,TEST-NEGATIVE-PRICE,1,USB Cable,4,-10.00,1777.92
+invalid_price,TEST-NEGATIVE-PRICE,2,Power Adapter,24,358.41,8601.84
+invalid_price,TEST-NEGATIVE-PRICE,3,Laptop Stand,3,387.98,1163.94
+invalid_price,TEST-NEGATIVE-PRICE,4,Office Chair,14,21.82,305.48

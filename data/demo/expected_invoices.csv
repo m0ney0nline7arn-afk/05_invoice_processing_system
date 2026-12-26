@@ -1,0 +1,17 @@
+﻿scenario_id,filename,invoice_number,supplier_name,invoice_date,currency,subtotal,tax,total,expected_status,description
+valid_01,valid/valid_01.pdf,TEST-VALID-001,Global Trading,2026-01-13,GBP,11849.18,0.00,11849.18,PASS,Valid invoice #1
+valid_02,valid/valid_02.pdf,TEST-VALID-002,Global Trading,2026-04-22,USD,18055.69,2166.68,20222.37,PASS,Valid invoice #2
+valid_03,valid/valid_03.pdf,TEST-VALID-003,Office Solutions,2026-08-18,GBP,14657.43,0.00,14657.43,PASS,Valid invoice #3
+valid_04,valid/valid_04.pdf,TEST-VALID-004,Global Trading,2026-07-14,USD,16978.64,0.00,16978.64,PASS,Valid invoice #4
+valid_05,valid/valid_05.pdf,TEST-VALID-005,Industrial Parts,2026-11-18,GBP,4735.92,568.31,5304.23,PASS,Valid invoice #5
+missing_number,invalid/missing_number.pdf,,Global Trading,2026-01-13,GBP,11849.18,0.00,11849.18,VALIDATION_ERROR,Missing invoice number
+missing_supplier,invalid/missing_supplier.pdf,TEST-MISSING-SUPPLIER,,2026-01-13,GBP,11849.18,0.00,11849.18,VALIDATION_ERROR,Missing supplier name
+invalid_date,invalid/invalid_date.pdf,TEST-INVALID-DATE,Global Trading,INVALID-DATE,GBP,11849.18,0.00,11849.18,VALIDATION_ERROR,Invalid invoice date
+wrong_total,invalid/wrong_total.pdf,TEST-WRONG-TOTAL,Global Trading,2026-01-13,GBP,11849.18,0.00,11859.18,CALCULATION_ERROR,Incorrect declared invoice total
+wrong_line_total,invalid/wrong_line_total.pdf,TEST-WRONG-LINE-TOTAL,Global Trading,2026-01-13,GBP,11849.18,0.00,11849.18,CALCULATION_ERROR,Incorrect declared item line total
+duplicate_number,duplicates/duplicate_number.pdf,TEST-VALID-001,Global Trading,2026-01-13,GBP,11849.18,0.00,11849.18,DUPLICATE,Duplicate invoice number
+invalid_price,invalid/invalid_price.pdf,TEST-NEGATIVE-PRICE,Global Trading,2026-01-13,GBP,11849.18,0.00,11849.18,VALIDATION_ERROR,Negative unit price
+no_items,invalid/no_items.pdf,TEST-NO-ITEMS,Global Trading,2026-01-13,GBP,0.00,0.00,0.00,VALIDATION_ERROR,Invoice without item positions
+empty,invalid/empty.pdf,,,,,,,,PDF_ERROR,Special PDF test: empty.pdf
+corrupted,invalid/corrupted.pdf,,,,,,,,PDF_ERROR,Special PDF test: corrupted.pdf
+no_text_layer,invalid/no_text_layer.pdf,,,,,,,,NO_TEXT_LAYER,Special PDF test: no_text_layer.pdf

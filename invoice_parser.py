@@ -30,6 +30,8 @@ class InvoiceParsingError(Exception):
 class EmptyInvoiceTextError(InvoiceParsingError):
     """Raised when invoice text is empty."""
 
+class UnknownInvoiceLayoutError(InvoiceParsingError):
+    """Raised when text does not match the supported layout."""
 
 def extract_field(text: str, pattern: str) -> str | None:
     match = re.search(
@@ -134,6 +136,37 @@ def extract_invoice_items(text: str) -> list[InvoiceItem]:
 
     return items
 
+def detect_invoice_layout(text: str) -> str:
+    if not text or not text.strip():
+        raise EmptyInvoiceTextError(
+            "Cannot detect invoice layout: text is empty."
+        )
+
+    # Check structural markers, not field values.
+    # A missing invoice number or supplier must reach validation.
+    markers = (
+        r"^[ \t]*INVOICE[ \t]*(?:№|NO\.?|#)[ \t]*:",
+        r"^[ \t]*Supplier[ \t]*:",
+        r"^[ \t]*Date[ \t]*:",
+        r"^[ \t]*Currency[ \t]*:",
+        r"^[ \t]*Item[ \t]*:",
+        r"^[ \t]*Subtotal[ \t]*:",
+        r"^[ \t]*Tax[ \t]*:",
+        r"^[ \t]*Total[ \t]*:",
+    )
+
+    matches = sum(
+        bool(re.search(pattern, text, re.IGNORECASE | re.MULTILINE))
+        for pattern in markers
+    )
+
+    if matches < 4:
+        raise UnknownInvoiceLayoutError(
+            "Unsupported invoice layout: "
+            f"only {matches} of {len(markers)} markers found."
+        )
+
+    return "standard_v1"
 
 def parse_invoice_text(text: str) -> ParsedInvoice:
     if not text or not text.strip():

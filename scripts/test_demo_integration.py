@@ -143,7 +143,25 @@ def verify_saved_invoices(database_path, expected_rows, expected_items):
 
     return errors
 
+def verify_saved_errors(database_path, expected_rows):
+    expected_errors = sum(
+        row["expected_status"] != "PASS"
+        for row in expected_rows
+    )
 
+    with database.database_connection(database_path) as connection:
+        saved_errors = connection.execute("""
+            SELECT COUNT(*)
+            FROM processing_errors
+        """).fetchone()[0]
+
+    if saved_errors != expected_errors:
+        return [
+            f"Expected {expected_errors} processing errors, "
+            f"found {saved_errors}."
+        ]
+
+    return []
 
 def main():
     if not EXPECTED_CSV.exists():
@@ -167,6 +185,7 @@ def main():
 
     original_init = invoice_processor.init_database
     original_save = invoice_processor.save_invoice
+    original_save_error = invoice_processor.save_processing_error
 
     with tempfile.TemporaryDirectory(
         prefix="invoice_integration_"
@@ -183,6 +202,16 @@ def main():
                 invoice,
                 test_database
             )
+        )
+        
+        invoice_processor.save_processing_error = (
+            lambda pdf_path, error_type, error_message:
+                database.save_processing_error(
+                    pdf_path,
+                    error_type,
+                    error_message,
+                    test_database
+                )
         )
 
         try:
@@ -215,11 +244,17 @@ def main():
         finally:
             invoice_processor.init_database = original_init
             invoice_processor.save_invoice = original_save
-
+            invoice_processor.save_processing_error = original_save_error
         storage_errors = verify_saved_invoices(
             test_database,
             expected_rows,
             expected_items
+        )
+        storage_errors.extend(
+            verify_saved_errors(
+                test_database,
+                expected_rows
+            )
         )
 
     print("\n========== INTEGRATION TEST ==========\n")

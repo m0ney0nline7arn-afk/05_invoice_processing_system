@@ -1,13 +1,12 @@
-
 import logging
 
 from pathlib import Path
 
 from pdf_extractor import extract_pdf_text
-from invoice_parser import parse_invoice_text
+from invoice_parser import detect_invoice_layout, parse_invoice_text
 from invoice_transformer import transform_invoice
 from invoice_calculator import calculate_invoice
-from database import init_database, save_invoice
+from database import init_database, save_invoice, save_processing_error
 
 
 logger = logging.getLogger(__name__)
@@ -48,27 +47,25 @@ def process_invoice(
     try:
         logger.info("Starting invoice processing: %s", pdf_path)
 
-        # Step 1: Extract PDF text
         logger.info("Extracting PDF text")
         text = extract_pdf_text(pdf_path)
 
-        # Step 2: Parse invoice
+        logger.info("Detecting invoice layout")
+        layout = detect_invoice_layout(text)
+        logger.info("Detected layout: %s", layout)
+
         logger.info("Parsing invoice")
         parsed_invoice = parse_invoice_text(text)
 
-        # Step 3: Transform data
         logger.info("Transforming invoice data")
         transformed_invoice = transform_invoice(parsed_invoice)
 
-        # Step 4: Validate and calculate
         logger.info("Validating and calculating invoice")
         calculated_invoice = calculate_invoice(transformed_invoice)
 
-        # Step 5: Initialize database
         logger.info("Initializing database")
         init_database()
 
-        # Step 6: Save invoice
         logger.info("Saving invoice to database")
         invoice_id = save_invoice(calculated_invoice)
 
@@ -85,6 +82,19 @@ def process_invoice(
             "Invoice processing failed: %s",
             pdf_path
         )
+
+        try:
+            init_database()
+            save_processing_error(
+                pdf_path=pdf_path,
+                error_type=type(error).__name__,
+                error_message=str(error)
+            )
+        except Exception:
+            logger.exception(
+                "Failed to save processing error: %s",
+                pdf_path
+            )
 
         raise InvoiceProcessingError(
             f"Failed to process '{pdf_path}': {error}"

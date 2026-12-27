@@ -76,6 +76,16 @@ def init_database(
                         ON DELETE CASCADE
                 )
             """)
+            
+            connection.execute("""
+                CREATE TABLE IF NOT EXISTS processing_errors (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    pdf_path TEXT NOT NULL,
+                    error_type TEXT NOT NULL,
+                    error_message TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
 
     except sqlite3.Error as error:
         raise InvoiceStorageError(
@@ -209,4 +219,33 @@ def list_invoices(
     except sqlite3.Error as error:
         raise InvoiceStorageError(
             f"Failed to list invoices: {error}"
+        ) from error
+
+def save_processing_error(
+    pdf_path: str | Path,
+    error_type: str,
+    error_message: str,
+    database_path: str | Path = DEFAULT_DATABASE_PATH
+) -> int:
+
+    try:
+        with database_connection(database_path) as connection:
+            cursor = connection.execute("""
+                INSERT INTO processing_errors (
+                    pdf_path,
+                    error_type,
+                    error_message
+                )
+                VALUES (?, ?, ?)
+            """, (
+                str(pdf_path),
+                error_type,
+                error_message
+            ))
+
+            return cursor.lastrowid
+
+    except sqlite3.Error as error:
+        raise InvoiceStorageError(
+            f"Failed to save processing error: {error}"
         ) from error

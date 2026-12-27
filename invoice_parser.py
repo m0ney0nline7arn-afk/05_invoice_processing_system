@@ -159,8 +159,15 @@ def detect_invoice_layout(text: str) -> str:
         bool(re.search(pattern, text, re.IGNORECASE | re.MULTILINE))
         for pattern in markers
     )
+    invoice_marker_found = bool(
+        re.search(
+            r"^[ \t]*INVOICE[ \t]*(?:№|NO\.?|#)[ \t]*:",
+            text,
+            re.IGNORECASE | re.MULTILINE
+        )
+    )
 
-    if matches < 4:
+    if not invoice_marker_found or matches < 4:
         raise UnknownInvoiceLayoutError(
             "Unsupported invoice layout: "
             f"only {matches} of {len(markers)} markers found."

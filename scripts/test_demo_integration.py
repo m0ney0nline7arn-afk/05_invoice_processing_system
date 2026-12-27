@@ -4,6 +4,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from reportlab.pdfgen import canvas
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -31,6 +32,9 @@ def get_exception_chain(error):
 def classify_error(error):
     chain = get_exception_chain(error)
 
+    if "UnknownInvoiceLayoutError" in chain:
+        return "UNKNOWN_LAYOUT"
+    
     if "DuplicateInvoiceError" in chain:
         return "DUPLICATE"
 
@@ -73,7 +77,17 @@ def load_csv(path):
     ) as file:
         return list(csv.DictReader(file))
 
+def create_unknown_layout_pdf(path: Path) -> None:
+    pdf = canvas.Canvas(str(path))
 
+    pdf.drawString(50, 800, "PURCHASE ORDER")
+    pdf.drawString(50, 770, "Order Reference: PO-2026-001")
+    pdf.drawString(50, 740, "Vendor: Example Company")
+    pdf.drawString(50, 710, "Delivery Location: Tashkent")
+    pdf.drawString(50, 680, "Product Code: ABC-123")
+    pdf.drawString(50, 650, "Amount Due: 1500.00")
+
+    pdf.save()
 
 def verify_saved_invoices(database_path, expected_rows, expected_items):
     saved = database.list_invoices(database_path)
@@ -143,11 +157,17 @@ def verify_saved_invoices(database_path, expected_rows, expected_items):
 
     return errors
 
-def verify_saved_errors(database_path, expected_rows):
+def verify_saved_errors(
+    database_path,
+    expected_rows,
+    unknown_pdf_path
+):
     expected_errors = sum(
         row["expected_status"] != "PASS"
         for row in expected_rows
-    )
+    ) + 1
+
+    errors = []
 
     with database.database_connection(database_path) as connection:
         saved_errors = connection.execute("""
@@ -155,13 +175,38 @@ def verify_saved_errors(database_path, expected_rows):
             FROM processing_errors
         """).fetchone()[0]
 
+        unknown_errors = connection.execute("""
+            SELECT COUNT(*)
+            FROM processing_errors
+            WHERE error_type = 'UnknownInvoiceLayoutError'
+        """).fetchone()[0]
+
+        unknown_path_errors = connection.execute("""
+            SELECT COUNT(*)
+            FROM processing_errors
+            WHERE pdf_path = ?
+            AND error_type = 'UnknownInvoiceLayoutError'
+        """, (str(unknown_pdf_path),)).fetchone()[0]
+
     if saved_errors != expected_errors:
-        return [
+        errors.append(
             f"Expected {expected_errors} processing errors, "
             f"found {saved_errors}."
-        ]
+        )
 
-    return []
+    if unknown_errors != 1:
+        errors.append(
+            f"Expected 1 UnknownInvoiceLayoutError, "
+            f"found {unknown_errors}."
+        )
+
+    if unknown_path_errors != 1:
+        errors.append(
+            "Unknown layout error was not correctly saved "
+            "with the expected PDF path."
+        )
+
+    return errors
 
 def main():
     if not EXPECTED_CSV.exists():
@@ -193,6 +238,9 @@ def main():
 
         test_database = Path(temp_dir) / "integration_test.db"
 
+        unknown_pdf_path = Path(temp_dir) / "unknown_layout.pdf"
+        create_unknown_layout_pdf(unknown_pdf_path)
+        
         invoice_processor.init_database = (
             lambda: database.init_database(test_database)
         )
@@ -241,6 +289,20 @@ def main():
                     "passed": actual_status == expected_status,
                 })
 
+            try:
+                invoice_processor.process_invoice(unknown_pdf_path)
+                actual_status = "PASS"
+
+            except Exception as error:
+                actual_status = classify_error(error)
+
+            results.append({
+                "scenario": "unknown_layout",
+                "expected": "UNKNOWN_LAYOUT",
+                "actual": actual_status,
+                "passed": actual_status == "UNKNOWN_LAYOUT",
+            })
+            
         finally:
             invoice_processor.init_database = original_init
             invoice_processor.save_invoice = original_save
@@ -253,7 +315,8 @@ def main():
         storage_errors.extend(
             verify_saved_errors(
                 test_database,
-                expected_rows
+                expected_rows,
+                unknown_pdf_path
             )
         )
 
@@ -274,7 +337,10 @@ def main():
         for error in storage_errors:
             print(f"[FAIL] {error}")
     else:
-        print("[PASS] Saved invoices and invoice items verified.")
+        print(
+            "[PASS] Saved invoices, invoice items "
+            "and processing errors verified."
+        )
 
     passed_count = sum(
         result["passed"] for result in results

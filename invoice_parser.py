@@ -175,7 +175,34 @@ def detect_invoice_layout(text: str) -> str:
 
     return "standard_v1"
 
-def parse_invoice_text(text: str) -> ParsedInvoice:
+from collections.abc import Callable
+
+
+InvoiceParser = Callable[[str], ParsedInvoice]
+
+PARSER_REGISTRY: dict[str, InvoiceParser] = {}
+
+
+def register_invoice_parser(
+    layout: str,
+    parser: InvoiceParser
+) -> None:
+    if not layout:
+        raise ValueError("Parser layout cannot be empty.")
+
+    if layout in PARSER_REGISTRY:
+        raise ValueError(
+            f"Parser for layout '{layout}' is already registered."
+        )
+
+    PARSER_REGISTRY[layout] = parser
+
+
+def unregister_invoice_parser(layout: str) -> None:
+    PARSER_REGISTRY.pop(layout, None)
+
+
+def parse_standard_v1(text: str) -> ParsedInvoice:
     if not text or not text.strip():
         raise EmptyInvoiceTextError(
             "Cannot parse invoice: text is empty."
@@ -191,6 +218,28 @@ def parse_invoice_text(text: str) -> ParsedInvoice:
         total=extract_total(text),
         items=extract_invoice_items(text)
     )
+
+
+register_invoice_parser("standard_v1", parse_standard_v1)
+
+
+def parse_invoice_text(
+    text: str,
+    layout: str = "standard_v1"
+) -> ParsedInvoice:
+    if not text or not text.strip():
+        raise EmptyInvoiceTextError(
+            "Cannot parse invoice: text is empty."
+        )
+
+    parser = PARSER_REGISTRY.get(layout)
+
+    if parser is None:
+        raise UnknownInvoiceLayoutError(
+            f"No parser registered for layout '{layout}'."
+        )
+
+    return parser(text)
 
 
 def print_invoice(invoice: ParsedInvoice) -> None:

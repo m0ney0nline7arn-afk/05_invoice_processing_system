@@ -146,7 +146,7 @@ def save_invoice(
 
     except sqlite3.IntegrityError as error:
 
-        if "UNIQUE constraint failed" in str(error):
+        if getattr(error, "sqlite_errorname", None) == "SQLITE_CONSTRAINT_UNIQUE":
             raise DuplicateInvoiceError(
                 f"Invoice '{invoice.invoice_number}' from "
                 f"'{invoice.supplier_name}' already exists."

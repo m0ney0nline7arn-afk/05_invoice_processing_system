@@ -3,11 +3,15 @@ import logging
 from pathlib import Path
 
 from pdf_extractor import extract_pdf_text
-from invoice_parser import detect_invoice_layout, parse_invoice_text
+from invoice_parser import (
+    detect_invoice_layout,
+    parse_invoice_text,
+)
 from invoice_transformer import transform_invoice
 from invoice_calculator import calculate_invoice
 from database import init_database, save_invoice, save_processing_error
 
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 logger = logging.getLogger(__name__)
 
@@ -17,10 +21,17 @@ class InvoiceProcessingError(Exception):
 
 
 def configure_logging(
-    log_file: str | Path = "data/logs/invoice_processing.log"
+    log_file: str | Path | None = None
 ) -> None:
 
-    log_path = Path(log_file)
+    if log_file is None:
+        log_path = PROJECT_ROOT / "data" / "logs" / "invoice_processing.log"
+    else:
+        log_path = Path(log_file)
+
+        if not log_path.is_absolute():
+            log_path = PROJECT_ROOT / log_path
+
     log_path.parent.mkdir(parents=True, exist_ok=True)
 
     logging.basicConfig(
@@ -55,7 +66,10 @@ def process_invoice(
         logger.info("Detected layout: %s", layout)
 
         logger.info("Parsing invoice")
-        parsed_invoice = parse_invoice_text(text)
+        parsed_invoice = parse_invoice_text(
+            text,
+            layout=layout
+        )
 
         logger.info("Transforming invoice data")
         transformed_invoice = transform_invoice(parsed_invoice)

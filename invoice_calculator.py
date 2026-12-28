@@ -79,6 +79,11 @@ def calculate_invoice(invoice: TransformedInvoice) -> CalculatedInvoice:
 
     errors = []
 
+    if invoice.tax != calculated_tax:
+        errors.append(
+            f"Tax has more than two decimal places: {invoice.tax}"
+        )
+    
     for index, item in enumerate(calculated_items, start=1):
         if item.declared_line_total != item.calculated_line_total:
             errors.append(

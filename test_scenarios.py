@@ -18,6 +18,7 @@ class TestScenario:
     description: str
     invoice: SyntheticInvoice
     expected_result: str
+    __test__ = False
 
 
 def clone_invoice(invoice: SyntheticInvoice) -> SyntheticInvoice:

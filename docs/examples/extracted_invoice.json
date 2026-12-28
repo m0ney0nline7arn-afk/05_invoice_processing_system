@@ -1,0 +1,45 @@
+{
+    "id": 1,
+    "invoice_number": "TEST-VALID-001",
+    "supplier_name": "Global Trading",
+    "invoice_date": "2026-01-13",
+    "currency": "GBP",
+    "subtotal": "11849.18",
+    "tax": "0.00",
+    "total": "11849.18",
+    "created_at": "2026-12-28 11:47:43",
+    "items": [
+        {
+            "id": 1,
+            "invoice_id": 1,
+            "description": "USB Cable",
+            "quantity": "4",
+            "unit_price": "444.48",
+            "line_total": "1777.92"
+        },
+        {
+            "id": 2,
+            "invoice_id": 1,
+            "description": "Power Adapter",
+            "quantity": "24",
+            "unit_price": "358.41",
+            "line_total": "8601.84"
+        },
+        {
+            "id": 3,
+            "invoice_id": 1,
+            "description": "Laptop Stand",
+            "quantity": "3",
+            "unit_price": "387.98",
+            "line_total": "1163.94"
+        },
+        {
+            "id": 4,
+            "invoice_id": 1,
+            "description": "Office Chair",
+            "quantity": "14",
+            "unit_price": "21.82",
+            "line_total": "305.48"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+﻿INVALID DOCUMENT DETECTED
+
+File: data/demo/invalid/missing_number.pdf
+
+Error type: InvoiceValidationError
+
+Details:
+- Invoice number is missing.
+
+Processing result: REJECTED

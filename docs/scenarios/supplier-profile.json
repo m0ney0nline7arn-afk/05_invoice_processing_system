@@ -1,0 +1,30 @@
+{
+  "invoice_number": "PROFILE-001",
+  "supplier_name": "Ладога Комплект",
+  "invoice_date": "2026-02-20",
+  "currency": "USD",
+  "subtotal": "879.55",
+  "discount": null,
+  "tax": "87.96",
+  "total": "967.51",
+  "items": [
+    {
+      "description": "Fastener",
+      "quantity": "3",
+      "unit_price": "76.73",
+      "line_total": "230.19"
+    },
+    {
+      "description": "Panel",
+      "quantity": "7",
+      "unit_price": "45.22",
+      "line_total": "316.54"
+    },
+    {
+      "description": "Cable",
+      "quantity": "9",
+      "unit_price": "36.98",
+      "line_total": "332.82"
+    }
+  ]
+}

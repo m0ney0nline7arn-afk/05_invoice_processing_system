@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0036",
+  "supplier_name": "Atlas Components",
+  "invoice_date": "2026-06-25",
+  "currency": "RUB",
+  "subtotal": "551.63",
+  "discount": null,
+  "tax": "55.16",
+  "total": "606.79",
+  "items": [
+    {
+      "description": "Fastener",
+      "quantity": "8",
+      "unit_price": "36.02",
+      "line_total": "288.16"
+    },
+    {
+      "description": "Panel",
+      "quantity": "7",
+      "unit_price": "10.60",
+      "line_total": "74.20"
+    },
+    {
+      "description": "Cable",
+      "quantity": "3",
+      "unit_price": "63.09",
+      "line_total": "189.27"
+    }
+  ]
+}

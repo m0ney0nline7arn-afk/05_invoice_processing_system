@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0028",
+  "supplier_name": "North Loom",
+  "invoice_date": "2026-05-16",
+  "currency": "UZS",
+  "subtotal": "295.03",
+  "discount": null,
+  "tax": "0.00",
+  "total": "295.03",
+  "items": [
+    {
+      "description": "Cable",
+      "quantity": "2",
+      "unit_price": "10.64",
+      "line_total": "21.28"
+    },
+    {
+      "description": "Package",
+      "quantity": "4",
+      "unit_price": "12.04",
+      "line_total": "48.16"
+    },
+    {
+      "description": "Module",
+      "quantity": "1",
+      "unit_price": "55.13",
+      "line_total": "55.13"
+    },
+    {
+      "description": "Fastener",
+      "quantity": "2",
+      "unit_price": "85.23",
+      "line_total": "170.46"
+    }
+  ]
+}

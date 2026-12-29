@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0034",
+  "supplier_name": "Сфера Поставка",
+  "invoice_date": "2026-06-15",
+  "currency": "UZS",
+  "subtotal": "663.23",
+  "discount": null,
+  "tax": "0.00",
+  "total": "663.23",
+  "items": [
+    {
+      "description": "Упаковка",
+      "quantity": "5",
+      "unit_price": "76.79",
+      "line_total": "383.95"
+    },
+    {
+      "description": "Модуль",
+      "quantity": "4",
+      "unit_price": "13.35",
+      "line_total": "53.40"
+    },
+    {
+      "description": "Крепёж",
+      "quantity": "8",
+      "unit_price": "17.04",
+      "line_total": "136.32"
+    },
+    {
+      "description": "Панель",
+      "quantity": "1",
+      "unit_price": "89.56",
+      "line_total": "89.56"
+    }
+  ]
+}

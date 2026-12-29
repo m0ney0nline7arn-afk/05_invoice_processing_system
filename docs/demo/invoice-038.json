@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0038",
+  "supplier_name": "North Loom",
+  "invoice_date": "2026-07-05",
+  "currency": "USD",
+  "subtotal": "369.46",
+  "discount": null,
+  "tax": "36.95",
+  "total": "406.41",
+  "items": [
+    {
+      "description": "Cable",
+      "quantity": "3",
+      "unit_price": "32.11",
+      "line_total": "96.33"
+    },
+    {
+      "description": "Package",
+      "quantity": "5",
+      "unit_price": "36.66",
+      "line_total": "183.30"
+    },
+    {
+      "description": "Module",
+      "quantity": "1",
+      "unit_price": "89.83",
+      "line_total": "89.83"
+    }
+  ]
+}

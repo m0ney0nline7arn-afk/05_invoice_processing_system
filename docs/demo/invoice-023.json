@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0023",
+  "supplier_name": "Маяк Деталь",
+  "invoice_date": "2026-04-21",
+  "currency": "USD",
+  "subtotal": "393.38",
+  "discount": null,
+  "tax": "39.34",
+  "total": "432.72",
+  "items": [
+    {
+      "description": "Cable",
+      "quantity": "4",
+      "unit_price": "13.90",
+      "line_total": "55.60"
+    },
+    {
+      "description": "Package",
+      "quantity": "2",
+      "unit_price": "80.62",
+      "line_total": "161.24"
+    },
+    {
+      "description": "Module",
+      "quantity": "2",
+      "unit_price": "88.27",
+      "line_total": "176.54"
+    }
+  ]
+}

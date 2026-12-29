@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0049",
+  "supplier_name": "Copper Finch",
+  "invoice_date": "2026-08-29",
+  "currency": "UZS",
+  "subtotal": "1093.74",
+  "discount": "1.00",
+  "tax": "0.00",
+  "total": "1092.74",
+  "items": [
+    {
+      "description": "Упаковка",
+      "quantity": "4",
+      "unit_price": "44.25",
+      "line_total": "177.00"
+    },
+    {
+      "description": "Модуль",
+      "quantity": "9",
+      "unit_price": "81.04",
+      "line_total": "729.36"
+    },
+    {
+      "description": "Крепёж",
+      "quantity": "5",
+      "unit_price": "9.32",
+      "line_total": "46.60"
+    },
+    {
+      "description": "Панель",
+      "quantity": "2",
+      "unit_price": "70.39",
+      "line_total": "140.78"
+    }
+  ]
+}

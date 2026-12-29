@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0022",
+  "supplier_name": "Вектор Снаб",
+  "invoice_date": "2026-04-16",
+  "currency": "UZS",
+  "subtotal": "855.86",
+  "discount": null,
+  "tax": "0.00",
+  "total": "855.86",
+  "items": [
+    {
+      "description": "Панель",
+      "quantity": "6",
+      "unit_price": "81.05",
+      "line_total": "486.30"
+    },
+    {
+      "description": "Кабель",
+      "quantity": "1",
+      "unit_price": "19.32",
+      "line_total": "19.32"
+    },
+    {
+      "description": "Упаковка",
+      "quantity": "6",
+      "unit_price": "51.38",
+      "line_total": "308.28"
+    },
+    {
+      "description": "Модуль",
+      "quantity": "4",
+      "unit_price": "10.49",
+      "line_total": "41.96"
+    }
+  ]
+}

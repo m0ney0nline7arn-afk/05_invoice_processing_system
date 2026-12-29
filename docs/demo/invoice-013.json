@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0013",
+  "supplier_name": "Маяк Деталь",
+  "invoice_date": "2026-03-02",
+  "currency": "UZS",
+  "subtotal": "1133.75",
+  "discount": "1.00",
+  "tax": "0.00",
+  "total": "1132.75",
+  "items": [
+    {
+      "description": "Cable",
+      "quantity": "5",
+      "unit_price": "11.84",
+      "line_total": "59.20"
+    },
+    {
+      "description": "Package",
+      "quantity": "4",
+      "unit_price": "52.55",
+      "line_total": "210.20"
+    },
+    {
+      "description": "Module",
+      "quantity": "4",
+      "unit_price": "82.79",
+      "line_total": "331.16"
+    },
+    {
+      "description": "Fastener",
+      "quantity": "7",
+      "unit_price": "76.17",
+      "line_total": "533.19"
+    }
+  ]
+}

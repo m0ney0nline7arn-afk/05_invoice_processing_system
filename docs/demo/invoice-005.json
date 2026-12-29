@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0005",
+  "supplier_name": "Орбита Тара",
+  "invoice_date": "2026-01-21",
+  "currency": "USD",
+  "subtotal": "341.73",
+  "discount": "1.00",
+  "tax": "34.07",
+  "total": "379.80",
+  "items": [
+    {
+      "description": "Module",
+      "quantity": "3",
+      "unit_price": "36.27",
+      "line_total": "108.81"
+    },
+    {
+      "description": "Fastener",
+      "quantity": "6",
+      "unit_price": "17.74",
+      "line_total": "106.44"
+    },
+    {
+      "description": "Panel",
+      "quantity": "2",
+      "unit_price": "63.24",
+      "line_total": "126.48"
+    }
+  ]
+}

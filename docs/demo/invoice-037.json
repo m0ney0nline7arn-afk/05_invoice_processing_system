@@ -1,0 +1,36 @@
+{
+  "invoice_number": "DEMO-0037",
+  "supplier_name": "Cedar Freight",
+  "invoice_date": "2026-06-30",
+  "currency": "UZS",
+  "subtotal": "1520.73",
+  "discount": "1.00",
+  "tax": "0.00",
+  "total": "1519.73",
+  "items": [
+    {
+      "description": "Панель",
+      "quantity": "1",
+      "unit_price": "64.96",
+      "line_total": "64.96"
+    },
+    {
+      "description": "Кабель",
+      "quantity": "5",
+      "unit_price": "75.54",
+      "line_total": "377.70"
+    },
+    {
+      "description": "Упаковка",
+      "quantity": "5",
+      "unit_price": "70.30",
+      "line_total": "351.50"
+    },
+    {
+      "description": "Модуль",
+      "quantity": "9",
+      "unit_price": "80.73",
+      "line_total": "726.57"
+    }
+  ]
+}

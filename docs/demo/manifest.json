@@ -1,0 +1,387 @@
+[
+  {
+    "pdf": "invoice-001.pdf",
+    "reference": "invoice-001.json",
+    "format": 0,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-002.pdf",
+    "reference": "invoice-002.json",
+    "format": 1,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-003.pdf",
+    "reference": "invoice-003.json",
+    "format": 2,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-004.pdf",
+    "reference": "invoice-004.json",
+    "format": 3,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-005.pdf",
+    "reference": "invoice-005.json",
+    "format": 4,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-006.pdf",
+    "reference": "invoice-006.json",
+    "format": 0,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-007.pdf",
+    "reference": "invoice-007.json",
+    "format": 1,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-008.pdf",
+    "reference": "invoice-008.json",
+    "format": 2,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-009.pdf",
+    "reference": "invoice-009.json",
+    "format": 3,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-010.pdf",
+    "reference": "invoice-010.json",
+    "format": 4,
+    "intentional_error": true,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-011.pdf",
+    "reference": "invoice-011.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-012.pdf",
+    "reference": "invoice-012.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-013.pdf",
+    "reference": "invoice-013.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-014.pdf",
+    "reference": "invoice-014.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-015.pdf",
+    "reference": "invoice-015.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-016.pdf",
+    "reference": "invoice-016.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-017.pdf",
+    "reference": "invoice-017.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-018.pdf",
+    "reference": "invoice-018.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-019.pdf",
+    "reference": "invoice-019.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-020.pdf",
+    "reference": "invoice-020.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-021.pdf",
+    "reference": "invoice-021.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-022.pdf",
+    "reference": "invoice-022.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-023.pdf",
+    "reference": "invoice-023.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-024.pdf",
+    "reference": "invoice-024.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-025.pdf",
+    "reference": "invoice-025.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-026.pdf",
+    "reference": "invoice-026.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-027.pdf",
+    "reference": "invoice-027.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-028.pdf",
+    "reference": "invoice-028.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-029.pdf",
+    "reference": "invoice-029.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-030.pdf",
+    "reference": "invoice-030.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-031.pdf",
+    "reference": "invoice-031.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-032.pdf",
+    "reference": "invoice-032.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-033.pdf",
+    "reference": "invoice-033.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-034.pdf",
+    "reference": "invoice-034.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-035.pdf",
+    "reference": "invoice-035.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-036.pdf",
+    "reference": "invoice-036.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-037.pdf",
+    "reference": "invoice-037.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-038.pdf",
+    "reference": "invoice-038.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-039.pdf",
+    "reference": "invoice-039.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-040.pdf",
+    "reference": "invoice-040.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-041.pdf",
+    "reference": "invoice-041.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-042.pdf",
+    "reference": "invoice-042.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-043.pdf",
+    "reference": "invoice-043.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-044.pdf",
+    "reference": "invoice-044.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-045.pdf",
+    "reference": "invoice-045.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-046.pdf",
+    "reference": "invoice-046.json",
+    "format": 0,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-047.pdf",
+    "reference": "invoice-047.json",
+    "format": 1,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-048.pdf",
+    "reference": "invoice-048.json",
+    "format": 2,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-049.pdf",
+    "reference": "invoice-049.json",
+    "format": 3,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "invoice-050.pdf",
+    "reference": "invoice-050.json",
+    "format": 4,
+    "intentional_error": false,
+    "duplicate": false
+  },
+  {
+    "pdf": "duplicate-001.pdf",
+    "reference": "invoice-001.json",
+    "format": 0,
+    "intentional_error": true,
+    "duplicate": true
+  },
+  {
+    "pdf": "duplicate-002.pdf",
+    "reference": "invoice-002.json",
+    "format": 1,
+    "intentional_error": true,
+    "duplicate": true
+  },
+  {
+    "pdf": "duplicate-003.pdf",
+    "reference": "invoice-003.json",
+    "format": 2,
+    "intentional_error": true,
+    "duplicate": true
+  },
+  {
+    "pdf": "duplicate-004.pdf",
+    "reference": "invoice-004.json",
+    "format": 3,
+    "intentional_error": true,
+    "duplicate": true
+  },
+  {
+    "pdf": "duplicate-005.pdf",
+    "reference": "invoice-005.json",
+    "format": 4,
+    "intentional_error": true,
+    "duplicate": true
+  }
+]

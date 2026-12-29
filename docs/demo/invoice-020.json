@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0020",
+  "supplier_name": "Amber Tools",
+  "invoice_date": "2026-04-06",
+  "currency": "USD",
+  "subtotal": "654.51",
+  "discount": null,
+  "tax": "65.45",
+  "total": "719.96",
+  "items": [
+    {
+      "description": "Module",
+      "quantity": "3",
+      "unit_price": "84.17",
+      "line_total": "252.51"
+    },
+    {
+      "description": "Fastener",
+      "quantity": "2",
+      "unit_price": "49.89",
+      "line_total": "99.78"
+    },
+    {
+      "description": "Panel",
+      "quantity": "9",
+      "unit_price": "33.58",
+      "line_total": "302.22"
+    }
+  ]
+}

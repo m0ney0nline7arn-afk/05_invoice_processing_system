@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0021",
+  "supplier_name": "Ладога Комплект",
+  "invoice_date": "2026-04-11",
+  "currency": "RUB",
+  "subtotal": "464.70",
+  "discount": "1.00",
+  "tax": "46.37",
+  "total": "510.07",
+  "items": [
+    {
+      "description": "Fastener",
+      "quantity": "3",
+      "unit_price": "62.26",
+      "line_total": "186.78"
+    },
+    {
+      "description": "Panel",
+      "quantity": "3",
+      "unit_price": "89.37",
+      "line_total": "268.11"
+    },
+    {
+      "description": "Cable",
+      "quantity": "9",
+      "unit_price": "1.09",
+      "line_total": "9.81"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "invoice_number": "DEMO-0024",
+  "supplier_name": "Сфера Поставка",
+  "invoice_date": "2026-04-26",
+  "currency": "RUB",
+  "subtotal": "727.74",
+  "discount": null,
+  "tax": "72.77",
+  "total": "800.51",
+  "items": [
+    {
+      "description": "Упаковка",
+      "quantity": "3",
+      "unit_price": "22.03",
+      "line_total": "66.09"
+    },
+    {
+      "description": "Модуль",
+      "quantity": "8",
+      "unit_price": "28.05",
+      "line_total": "224.40"
+    },
+    {
+      "description": "Крепёж",
+      "quantity": "5",
+      "unit_price": "87.45",
+      "line_total": "437.25"
+    }
+  ]
+}
